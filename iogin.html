@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+
+    <style>
+        body {
+            font-family: Poppins, sans-serif;
+            background: #0d1117;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-box {
+            background: #161b22;
+            padding: 30px;
+            border-radius: 12px;
+            width: 320px;
+            box-shadow: 0 0 12px rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+            background: #0d1117;
+            color: white;
+            border: 1px solid #30363d;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3b82f6;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .error {
+            color: #ff4d4d;
+            margin-top: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Admin Login</h2>
+
+    <input type="password" id="password" placeholder="Enter admin password">
+    <button onclick="login()">Login</button>
+
+    <p class="error" id="errorMsg">Incorrect password!</p>
+</div>
+
+<script>
+const ADMIN_PASSWORD = "admin123";
+
+function login() {
+    let pass = document.getElementById("password").value.trim();
+
+    if (pass === ADMIN_PASSWORD) {
+        localStorage.setItem("admin_logged_in", "true");
+        window.location.href = "admin.html";
+    } else {
+        document.getElementById("errorMsg").style.display = "block";
+    }
+}
+</script>
+
+
+
+</body>
+</html>
